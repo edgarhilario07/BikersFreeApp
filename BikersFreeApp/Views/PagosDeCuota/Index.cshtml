@@ -1,0 +1,47 @@
+﻿@model IEnumerable<BikersFreeApp.Models.PagosDeCuota>
+
+@{
+    ViewData["Title"] = "Pagos de Cuotas";
+}
+
+<h2>Pagos de Cuotas</h2>
+<hr />
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Registrar Pago de Cuota</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Miembro</th>
+            <th>Mes Pagado</th>
+            <th>Fecha de Pago</th>
+            <th>Monto</th>
+            <th>Pagado con atraso</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var pago in Model)
+        {
+            <tr>
+                <td>
+                    @pago.Miembro?.Nombre @pago.Miembro?.Apellidos
+                    @(pago.Miembro?.Alias != null ? " (" + pago.Miembro.Alias + ")" : "")
+                </td>
+                <td>
+                    @pago.FechaCorrespondiente.ToString("MMMM yyyy")
+                </td>
+                <td>
+                    @pago.FechaPago.ToString("dd/MM/yyyy")
+                </td>
+                <td>
+                    RD$ @pago.Monto
+                </td>
+                <td>
+                    @(pago.PagadoConAtraso ? "Sí" : "No")
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

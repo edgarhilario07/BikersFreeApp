@@ -1,0 +1,87 @@
+﻿@model BikersFreeApp.Models.PagosDeCuota
+
+@{
+    ViewData["Title"] = "Registrar Pago de Cuota";
+}
+
+<h2>Registrar Pago de Cuota</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <!-- IMPORTANTE: method="post" -->
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Miembro -->
+            <div class="form-group">
+                <label asp-for="MiembroId" class="control-label">Miembro</label>
+                <select asp-for="MiembroId" class="form-control" asp-items="ViewBag.MiembroId"></select>
+                <span asp-validation-for="MiembroId" class="text-danger"></span>
+            </div>
+
+            <!-- Mes correspondiente -->
+            <div class="form-group">
+                <label class="control-label">Mes que está pagando</label>
+                <select name="mesCorrespondiente" class="form-control">
+                    <option value="1">Enero</option>
+                    <option value="2">Febrero</option>
+                    <option value="3">Marzo</option>
+                    <option value="4">Abril</option>
+                    <option value="5">Mayo</option>
+                    <option value="6">Junio</option>
+                    <option value="7">Julio</option>
+                    <option value="8">Agosto</option>
+                    <option value="9">Septiembre</option>
+                    <option value="10">Octubre</option>
+                    <option value="11">Noviembre</option>
+                    <option value="12">Diciembre</option>
+                </select>
+            </div>
+
+            <!-- Año -->
+            <div class="form-group">
+                <label class="control-label">Año del mes que está pagando</label>
+                <select name="anioCorrespondiente" class="form-control">
+                    @{
+                        var anioActual = DateTime.Now.Year;
+                        for (int a = anioActual - 1; a <= anioActual + 1; a++)
+                        {
+                            <option value="@a">@a</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <!-- Fecha del pago -->
+            <div class="form-group">
+                <label asp-for="FechaPago" class="control-label">Fecha del pago</label>
+                <input asp-for="FechaPago" class="form-control" type="date" />
+                <span asp-validation-for="FechaPago" class="text-danger"></span>
+            </div>
+
+            <!-- Monto -->
+            <div class="form-group">
+                <label asp-for="Monto" class="control-label">Monto</label>
+                <input asp-for="Monto" class="form-control" />
+                <span asp-validation-for="Monto" class="text-danger"></span>
+                <small class="form-text text-muted">Cuota estándar: RD$ 300</small>
+            </div>
+
+            <div class="form-group mt-3">
+                <button type="submit" class="btn btn-primary">Guardar Pago</button>
+                <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
